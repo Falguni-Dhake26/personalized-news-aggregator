@@ -1,0 +1,16 @@
+# Never upload keys
+.env
+.env.local
+backend/src/main/resources/static/js/firebase-config.js
+*firebase-adminsdk*.json
+*service-account*.json
+
+backend/target/
+backend/data/
+node_modules/
+dist/
+.settings/
+.classpath
+.project
+.vscode/
+INTERVIEW_NOTES.md

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsForYou</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <p id="loading" class="center-text">Loading…</p>
+
+  <!-- Login and sign-up -->
+  <main id="login-view" class="login" hidden>
+    <h1 class="logo big">NewsForYou</h1>
+    <p>News from many sources, sorted by what you like to read.</p>
+    <form id="login-form" class="panel form">
+      <h2 id="login-title">Log in</h2>
+      <label>Email
+        <input id="email" type="email" autocomplete="email" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <p id="login-message" class="warning" role="alert"></p>
+      <button id="login-button" class="btn btn-main" type="submit">Log in</button>
+      <button id="google-button" class="btn btn-plain" type="button">Continue with Google</button>
+      <div class="form-links">
+        <button id="switch-mode" class="link" type="button">Create an account</button>
+        <button id="forgot" class="link" type="button">Forgot password?</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Main app after login -->
+  <div id="app-view" class="page" hidden>
+    <header class="top-bar">
+      <h1 class="logo">NewsForYou</h1>
+      <form id="search-form" class="search" role="search">
+        <input id="search-input" type="search" placeholder="Search news" aria-label="Search news">
+        <button class="btn btn-main" type="submit">Search</button>
+      </form>
+      <button id="theme-button" class="btn btn-plain" type="button">Dark</button>
+      <button id="logout-button" class="btn btn-plain" type="button">Log out</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="news" type="button">For you</button>
+      <button class="tab" data-tab="saved" type="button">Saved</button>
+      <button class="tab" data-tab="stats" type="button">My activity</button>
+      <button class="tab" data-tab="topics" type="button">Topics</button>
+    </nav>
+
+    <section id="news-tab">
+      <div id="categories" class="chips"></div>
+      <p id="trending" class="trending"></p>
+      <button id="new-stories" class="btn btn-main wide" type="button" hidden>New stories have arrived. Show them</button>
+      <h2 class="section-title"><span id="news-heading">Picked for you</span>
+        <button id="clear-search" class="link small" type="button" hidden>Clear search</button></h2>
+      <div id="news-list" class="grid"></div>
+      <p id="news-status" class="center-text muted"></p>
+      <div class="center-text"><button id="load-more" class="btn btn-plain" type="button" hidden>Load more</button></div>
+    </section>
+
+    <section id="saved-tab" hidden>
+      <div id="saved-list" class="grid"></div>
+      <p id="saved-status" class="center-text muted"></p>
+    </section>
+
+    <section id="stats-tab" class="panel narrow" hidden>
+      <h2>My reading activity</h2>
+      <p id="stats-summary"></p>
+      <div id="stats-bars"></div>
+    </section>
+
+    <section id="topics-tab" class="panel narrow" hidden>
+      <h2>What do you like to read?</h2>
+      <p class="muted">Stories on these topics will come first.</p>
+      <div id="topic-list" class="chips"></div>
+      <button id="save-topics" class="btn btn-main" type="button">Save topics</button>
+    </section>
+  </div>
+
+  <!-- One story card. JavaScript copies this for every article. -->
+  <template id="card-template">
+    <article class="card">
+      <img class="card-image" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div class="card-body">
+        <p class="meta"><span class="category"></span> · <span class="source"></span> · <span class="time"></span><span class="read-mark"></span></p>
+        <h3 class="title"><a target="_blank" rel="noreferrer"></a></h3>
+        <p class="summary"></p>
+        <div class="explanation" hidden>
+          <p class="explanation-text"></p>
+          <p class="muted small" lang="en">Written by AI from the headline and description</p>
+        </div>
+        <p class="reason muted small"></p>
+        <div class="actions">
+          <button class="save" type="button">Save</button>
+          <button class="listen" type="button">Listen</button>
+          <button class="pause" type="button" hidden>Pause</button>
+          <button class="resume" type="button" hidden>Resume</button>
+          <button class="stop" type="button" hidden>Stop</button>
+          <button class="hide" type="button">Not for me</button>
+          <span class="ai">
+            <button class="explain" type="button">✦ Explain with AI</button>
+            <select class="language" aria-label="Language for AI explanation">
+              <option>English</option><option>Hindi</option><option>Marathi</option>
+            </select>
+          </span>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <p id="toast" class="toast" role="alert" hidden></p>
+</body>
+</html>
