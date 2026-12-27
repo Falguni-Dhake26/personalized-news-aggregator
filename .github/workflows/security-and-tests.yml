@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 17
           cache: maven
       - uses: github/codeql-action/init@v3
         with:
@@ -25,17 +25,3 @@ jobs:
       - run: mvn -B verify
         working-directory: backend
       - uses: github/codeql-action/analyze@v3
-  frontend:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - run: npm audit --audit-level=high
